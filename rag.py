@@ -8,7 +8,7 @@ def load_documents(directory=DOCS):
     """Return list of (filename, text) for *.txt files."""
     doc_list = []
     files = Path(directory)
-    for f in sorted(directory.glob("*.txt")):
+    for f in sorted(files.glob("*.txt")):
         text = f.read_text(encoding="utf-8")
         doc_list.append((f.name, text))
     return doc_list
@@ -41,7 +41,7 @@ def retrieve(question: str, k: int = 2, documents=None):
         if y > 0:
             result.append((files[x], texts[x], float(y)))
 
-    result.sort()
+    result.sort(key=lambda r: r[2], reverse=True)
     return result[:k]
 
 
